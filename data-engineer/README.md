@@ -64,15 +64,7 @@ Please account for the following real-world conditions in your design:
 
 1. **Independent arrival**: customer_profile and membership jsonl files are delivered independently by upstream. A member's customer_profile may have arrived while their corresponding membership data has not yet (or vice versa).
 2. **Duplicate rows**: every incoming batch will inevitably contain rows that are **completely unchanged** — upstream does not classify rows as new / update / unchanged and simply re-sends everything. Your design must handle this noise.
-3. **Field-level rules**:
-    - **customer_profile**
-        - `email` must conform to a valid email format.
-        - Within the same `hotel_brand`, `email` must be unique across customers. *(Note: this assignment assumes all records belong to a single hotel brand, so email uniqueness is enforced globally across all customer records.)*
-        - `last_name_kana` and `first_name_kana` must contain hiragana characters only.
-        - A customer with `guest_type = 'member'` but no corresponding membership data **must not be synced** downstream.
-        - This restriction does not apply to `guest_type = 'non_member'`.
-    - **membership**
-        - Membership records with `status = 'inactive'` **must not be used**.
+3. **Field-level rules**: refer to `DE-Assignment-SPEC-v1.0.md` for per-field constraints and validation requirements.
 
 ---
 
@@ -149,10 +141,12 @@ In your forked repository, please include:
 
 ## Submission
 
-We will provide you with a GitHub repository containing this assignment description and the sample data. To submit:
+Please follow these steps to submit your work:
 
-1. Fork the repository.
-2. Complete your work in your fork.
-3. Share the link to your fork (or open a pull request, depending on instructions you receive).
+1. Create a new, public repository on your personal GitHub or GitLab account.
+2. Copy the assignment code into your new repository. You can do this by cloning our repository and pushing it to your new one, or by downloading the code as a ZIP and committing it.
+3. Email the link to your personal repository to the person who sent you the assignment.
+
+**Important**: Please do not fork our repository or open a pull request. We use pull requests to manage and update the assignments, not to review candidate submissions.
 
 Clarification questions before submission are welcome.
